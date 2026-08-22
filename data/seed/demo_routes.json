@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Thiruvananthapuram - Palakkad via ALP-ANK-TSR",
+    "origin": "Thiruvananthapuram",
+    "destination": "Palakkad",
+    "via_text": "ALP-ANK-TSR",
+    "distance_km": 350,
+    "stops": [
+      {"name": "Thiruvananthapuram", "sequence": 1},
+      {"name": "Kollam", "sequence": 2},
+      {"name": "Alappuzha", "sequence": 3},
+      {"name": "Ernakulam", "sequence": 4},
+      {"name": "Angamaly", "sequence": 5},
+      {"name": "Thrissur", "sequence": 6},
+      {"name": "Palakkad", "sequence": 7}
+    ]
+  },
+  {
+    "name": "Thiruvananthapuram - Palakkad via ALP-EKM-TSR",
+    "origin": "Thiruvananthapuram",
+    "destination": "Palakkad",
+    "via_text": "ALP-EKM-TSR",
+    "distance_km": 355,
+    "stops": [
+      {"name": "Thiruvananthapuram", "sequence": 1},
+      {"name": "Kollam", "sequence": 2},
+      {"name": "Alappuzha", "sequence": 3},
+      {"name": "Ernakulam", "sequence": 4},
+      {"name": "Thrissur", "sequence": 5},
+      {"name": "Palakkad", "sequence": 6}
+    ]
+  },
+  {
+    "name": "Palakkad - Shoranur",
+    "origin": "Palakkad",
+    "destination": "Shoranur",
+    "via_text": "OTP-PTB",
+    "distance_km": 45,
+    "stops": [
+      {"name": "Palakkad", "sequence": 1},
+      {"name": "Ottapalam", "sequence": 2},
+      {"name": "Pattambi", "sequence": 3},
+      {"name": "Shoranur", "sequence": 4}
+    ]
+  },
+  {
+    "name": "Palakkad - Kozhikode",
+    "origin": "Palakkad",
+    "destination": "Kozhikode",
+    "via_text": "OTP-SRR-MLM",
+    "distance_km": 125,
+    "stops": [
+      {"name": "Palakkad", "sequence": 1},
+      {"name": "Shoranur", "sequence": 2},
+      {"name": "Malappuram", "sequence": 3},
+      {"name": "Kozhikode", "sequence": 4}
+    ]
+  },
+  {
+    "name": "Ernakulam - Thrissur",
+    "origin": "Ernakulam",
+    "destination": "Thrissur",
+    "via_text": "ALV-ANK",
+    "distance_km": 80,
+    "stops": [
+      {"name": "Ernakulam", "sequence": 1},
+      {"name": "Aluva", "sequence": 2},
+      {"name": "Angamaly", "sequence": 3},
+      {"name": "Chalakudy", "sequence": 4},
+      {"name": "Irinjalakuda", "sequence": 5},
+      {"name": "Thrissur", "sequence": 6}
+    ]
+  },
+  {
+    "name": "Kottayam - Ernakulam",
+    "origin": "Kottayam",
+    "destination": "Ernakulam",
+    "via_text": "ETM-VAK",
+    "distance_km": 65,
+    "stops": [
+      {"name": "Kottayam", "sequence": 1},
+      {"name": "Ettumanoor", "sequence": 2},
+      {"name": "Vaikom", "sequence": 3},
+      {"name": "Tripunithura", "sequence": 4},
+      {"name": "Ernakulam", "sequence": 5}
+    ]
+  },
+  {
+    "name": "Thiruvananthapuram - Thodupuzha via KTR-KTM",
+    "origin": "Thiruvananthapuram",
+    "destination": "Thodupuzha",
+    "via_text": "KTR-KTM",
+    "distance_km": 200,
+    "stops": [
+      {"name": "Thiruvananthapuram", "sequence": 1},
+      {"name": "Kottarakkara", "sequence": 2},
+      {"name": "Kottayam", "sequence": 3},
+      {"name": "Thodupuzha", "sequence": 4}
+    ]
+  }
+]

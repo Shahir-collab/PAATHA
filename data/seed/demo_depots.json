@@ -1,0 +1,14 @@
+[
+  {"name": "Thiruvananthapuram Central", "district": "Thiruvananthapuram", "phone": "0471-2463799", "latitude": 8.4855, "longitude": 76.9492},
+  {"name": "Kollam", "district": "Kollam", "phone": "0474-2742530", "latitude": 8.8932, "longitude": 76.6141},
+  {"name": "Pathanamthitta", "district": "Pathanamthitta", "phone": "0468-2222510", "latitude": 9.2648, "longitude": 76.7870},
+  {"name": "Alappuzha", "district": "Alappuzha", "phone": "0477-2251796", "latitude": 9.4981, "longitude": 76.3388},
+  {"name": "Kottayam", "district": "Kottayam", "phone": "0481-2562530", "latitude": 9.5916, "longitude": 76.5222},
+  {"name": "Ernakulam", "district": "Ernakulam", "phone": "0484-2372033", "latitude": 9.9816, "longitude": 76.2999},
+  {"name": "Idukki", "district": "Idukki", "phone": "0486-2232388", "latitude": 9.8494, "longitude": 76.9710},
+  {"name": "Palakkad", "district": "Palakkad", "phone": "0491-2520098", "latitude": 10.7867, "longitude": 76.6548},
+  {"name": "Malappuram", "district": "Malappuram", "phone": "0483-2734800", "latitude": 11.0510, "longitude": 76.0711},
+  {"name": "Kozhikode", "district": "Kozhikode", "phone": "0471-2323886", "latitude": 11.2588, "longitude": 75.7804},
+  {"name": "Kasaragod", "district": "Kasaragod", "phone": "0499-2421550", "latitude": 12.4996, "longitude": 74.9869},
+  {"name": "Wayanad", "district": "Wayanad", "phone": "0493-6202255", "latitude": 11.6854, "longitude": 76.1320}
+]
