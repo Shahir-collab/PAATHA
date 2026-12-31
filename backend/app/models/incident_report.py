@@ -1,7 +1,6 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Text, Float, Integer, Boolean, DateTime, Enum, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, String, Text, Float, Integer, Boolean, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 from .enums import IncidentTypeEnum
@@ -9,10 +8,10 @@ from .enums import IncidentTypeEnum
 class IncidentReport(Base):
     __tablename__ = 'incident_reports'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     session_id = Column(String(100), nullable=True)
-    user_id = Column(UUID(as_uuid=True), ForeignKey('users.id'), nullable=True)
-    virtual_bus_id = Column(UUID(as_uuid=True), ForeignKey('virtual_buses.id'), nullable=True)
+    user_id = Column(Uuid(as_uuid=True), ForeignKey('users.id'), nullable=True)
+    virtual_bus_id = Column(Uuid(as_uuid=True), ForeignKey('virtual_buses.id'), nullable=True)
     incident_type = Column(Enum(IncidentTypeEnum))
     description = Column(Text, nullable=True)
     latitude = Column(Float)

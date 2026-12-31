@@ -1,5 +1,5 @@
 import React, { forwardRef, useImperativeHandle, ReactNode } from 'react';
-import { View, StyleSheet, Text, ViewStyle } from 'react-native';
+import { View, StyleSheet, Text, ViewStyle, TouchableOpacity } from 'react-native';
 
 export interface Region {
   latitude: number;
@@ -29,9 +29,9 @@ export interface MarkerProps {
 
 export const Marker: React.FC<MarkerProps> = ({ coordinate, children, onPress }) => {
   return (
-    <View style={styles.webMarker} onClick={onPress as any}>
+    <TouchableOpacity style={styles.webMarker} onPress={onPress} activeOpacity={0.8}>
       {children}
-    </View>
+    </TouchableOpacity>
   );
 };
 

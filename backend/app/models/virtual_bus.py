@@ -1,7 +1,6 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Float, Boolean, Integer, DateTime, Enum, ForeignKey, JSON
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, String, Float, Boolean, Integer, DateTime, Enum, ForeignKey, JSON
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 from .enums import BusTypeEnum, BusStateEnum, ConfidenceLevelEnum, DataSourceEnum
@@ -9,17 +8,17 @@ from .enums import BusTypeEnum, BusStateEnum, ConfidenceLevelEnum, DataSourceEnu
 class VirtualBus(Base):
     __tablename__ = 'virtual_buses'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     display_id = Column(String(50), unique=True)
-    route_id = Column(UUID(as_uuid=True), ForeignKey('routes.id'), nullable=True)
-    service_id = Column(UUID(as_uuid=True), ForeignKey('services.id'), nullable=True)
-    trip_id = Column(UUID(as_uuid=True), ForeignKey('trips.id'), nullable=True)
+    route_id = Column(Uuid(as_uuid=True), ForeignKey('routes.id'), nullable=True)
+    service_id = Column(Uuid(as_uuid=True), ForeignKey('services.id'), nullable=True)
+    trip_id = Column(Uuid(as_uuid=True), ForeignKey('trips.id'), nullable=True)
     latitude = Column(Float)
     longitude = Column(Float)
     speed = Column(Float, default=0.0)
     heading = Column(Float, default=0.0)
-    next_stop_id = Column(UUID(as_uuid=True), ForeignKey('stops.id'), nullable=True)
-    previous_stop_id = Column(UUID(as_uuid=True), ForeignKey('stops.id'), nullable=True)
+    next_stop_id = Column(Uuid(as_uuid=True), ForeignKey('stops.id'), nullable=True)
+    previous_stop_id = Column(Uuid(as_uuid=True), ForeignKey('stops.id'), nullable=True)
     confidence = Column(Float, default=0.0)
     confidence_level = Column(Enum(ConfidenceLevelEnum), default=ConfidenceLevelEnum.UNKNOWN)
     contributor_count = Column(Integer, default=0)

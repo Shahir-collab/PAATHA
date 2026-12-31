@@ -15,7 +15,7 @@ export default function ProfileScreen() {
     <TouchableOpacity style={[styles.menuItem, { borderBottomColor: colors.border }]} onPress={() => router.push(route)}>
       <View style={styles.menuItemLeft}>
         <Ionicons name={icon} size={24} color={colors.textSecondary} />
-        <Text style={[styles.menuItemText, { color: colors.text }]}>{t(titleKey, defaultTitle)}</Text>
+        <Text style={[styles.menuItemText, { color: colors.text }]}>{String(t(titleKey, defaultTitle))}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
     </TouchableOpacity>

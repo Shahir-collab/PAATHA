@@ -1,7 +1,6 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, Date, DateTime, Enum, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, Date, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 from .enums import TripStatusEnum, DataSourceEnum
@@ -9,9 +8,9 @@ from .enums import TripStatusEnum, DataSourceEnum
 class Trip(Base):
     __tablename__ = 'trips'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    service_id = Column(UUID(as_uuid=True), ForeignKey('services.id'))
-    route_id = Column(UUID(as_uuid=True), ForeignKey('routes.id'), nullable=True)
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    service_id = Column(Uuid(as_uuid=True), ForeignKey('services.id'))
+    route_id = Column(Uuid(as_uuid=True), ForeignKey('routes.id'), nullable=True)
     service_date = Column(Date)
     scheduled_departure = Column(DateTime)
     scheduled_arrival = Column(DateTime, nullable=True)

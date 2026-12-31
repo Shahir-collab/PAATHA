@@ -46,3 +46,7 @@ Thumbs.db
 *.log
 logs/
 
+
+# Runtime OSM Overpass cache & pytest cache
+data/osm_cache/
+.pytest_cache/

@@ -56,17 +56,17 @@ def point_to_line_distance(lat: float, lon: float, line_coords: List[Tuple[float
     return min_dist
 
 def _point_to_segment_distance(px: float, py: float, lx1: float, ly1: float, lx2: float, ly2: float) -> float:
-    """Helper for segment distance in km."""
-    line_len_sq = haversine_distance(lx1, ly1, lx2, ly2) ** 2
+    """Helper for segment distance in km using cosine-adjusted local projection."""
+    cos_lat = math.cos(math.radians((lx1 + lx2) / 2.0))
+    dx = (lx2 - lx1)
+    dy = (ly2 - ly1) * cos_lat
+    line_len_sq = dx * dx + dy * dy
     if line_len_sq == 0:
         return haversine_distance(px, py, lx1, ly1)
-        
-    # Project point onto line, but clamping between 0 and 1
-    t = max(0, min(1, ((px - lx1) * (lx2 - lx1) + (py - ly1) * (ly2 - ly1)) / line_len_sq))
-    
+
+    t = max(0.0, min(1.0, (((px - lx1) * dx) + ((py - ly1) * cos_lat * dy)) / line_len_sq))
     proj_x = lx1 + t * (lx2 - lx1)
     proj_y = ly1 + t * (ly2 - ly1)
-    
     return haversine_distance(px, py, proj_x, proj_y)
 
 def interpolate_along_line(line_coords: List[Tuple[float, float]], fraction: float) -> Tuple[float, float]:

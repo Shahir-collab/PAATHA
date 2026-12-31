@@ -1,36 +1,41 @@
+import asyncio
+from typing import AsyncGenerator
 import pytest
+import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-@pytest.fixture
-def sample_telemetry_points():
-    return [
-        {'lat': 10.7749, 'lon': 76.6568, 'speed': 20, 'heading': 90, 'accuracy': 5, 'timestamp': 1600000000},
-        {'lat': 10.7750, 'lon': 76.6569, 'speed': 21, 'heading': 91, 'accuracy': 6, 'timestamp': 1600000005},
-        {'lat': 10.7751, 'lon': 76.6570, 'speed': 19, 'heading': 89, 'accuracy': 4, 'timestamp': 1600000010},
-        {'lat': 10.7752, 'lon': 76.6571, 'speed': 22, 'heading': 92, 'accuracy': 5, 'timestamp': 1600000015},
-        {'lat': 10.7753, 'lon': 76.6572, 'speed': 20, 'heading': 90, 'accuracy': 7, 'timestamp': 1600000020},
-    ]
+from app.core.database import Base, get_db
+import app.models  # noqa: F401
+from app.main import app
 
-@pytest.fixture
-def sample_stops():
-    return [
-        {'id': 'palakkad', 'name': 'Palakkad', 'lat': 10.7749, 'lon': 76.6568, 'radius_m': 100},
-        {'id': 'ottapalam', 'name': 'Ottapalam', 'lat': 10.7686, 'lon': 76.3216, 'radius_m': 100},
-        {'id': 'pattambi', 'name': 'Pattambi', 'lat': 10.8062, 'lon': 76.1915, 'radius_m': 100},
-        {'id': 'shoranur', 'name': 'Shoranur', 'lat': 10.7634, 'lon': 76.2753, 'radius_m': 100},
-    ]
 
-@pytest.fixture
-def sample_route_geometry():
-    return [
-        (10.7749, 76.6568),
-        (10.7700, 76.5000),
-        (10.7686, 76.3216),
-        (10.7634, 76.2753)
-    ]
+@pytest_asyncio.fixture
+async def db_session() -> AsyncGenerator[AsyncSession, None]:
+    """Isolated in-memory SQLite async database session for deterministic tests."""
+    engine = create_async_engine(
+        "sqlite+aiosqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+    )
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
 
-@pytest.fixture
-def db_session():
-    # Mock db session
-    pass
+    session_factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+    async with session_factory() as session:
+        yield session
 
-pytestmark = pytest.mark.asyncio
+    await engine.dispose()
+
+
+@pytest_asyncio.fixture
+async def api_client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
+    """FastAPI AsyncClient backed by the isolated test DB session."""
+
+    async def _override_get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = _override_get_db
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+        yield client
+    app.dependency_overrides.clear()

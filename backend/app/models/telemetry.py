@@ -1,7 +1,6 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Float, Boolean, DateTime, Enum, ForeignKey, Index
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, String, Float, Boolean, DateTime, Enum, ForeignKey, Index
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 from .enums import MotionStateEnum
@@ -9,9 +8,9 @@ from .enums import MotionStateEnum
 class Telemetry(Base):
     __tablename__ = 'telemetry'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     session_id = Column(String(100), index=True)
-    journey_id = Column(UUID(as_uuid=True), ForeignKey('journeys.id'), nullable=True)
+    journey_id = Column(Uuid(as_uuid=True), ForeignKey('journeys.id'), nullable=True)
     latitude = Column(Float)
     longitude = Column(Float)
     speed = Column(Float, nullable=True)

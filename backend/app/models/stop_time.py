@@ -1,15 +1,14 @@
 import uuid
-from sqlalchemy import Column, Integer, DateTime, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, Integer, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 
 class StopTime(Base):
     __tablename__ = 'stop_times'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    trip_id = Column(UUID(as_uuid=True), ForeignKey('trips.id'))
-    stop_id = Column(UUID(as_uuid=True), ForeignKey('stops.id'))
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    trip_id = Column(Uuid(as_uuid=True), ForeignKey('trips.id'))
+    stop_id = Column(Uuid(as_uuid=True), ForeignKey('stops.id'))
     sequence = Column(Integer)
     scheduled_arrival = Column(DateTime, nullable=True)
     scheduled_departure = Column(DateTime, nullable=True)

@@ -26,5 +26,5 @@ export const useBusStore = create<BusState>((set) => ({
       return { liveBuses: newMap };
     }),
   setSelectedBus: (busId) => set({ selectedBusId: busId }),
-  clearAll: () => set({ liveBuses: newMap(), selectedBusId: null }),
+  clearAll: () => set({ liveBuses: new Map(), selectedBusId: null }),
 }));

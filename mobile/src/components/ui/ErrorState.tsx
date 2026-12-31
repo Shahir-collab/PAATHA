@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ViewStyle } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
 import { Button } from './Button';
 import { useTranslation } from 'react-i18next';
+import { PaatuMascot } from '../common/PaatuMascot';
 
 interface ErrorStateProps {
   message?: string;
@@ -17,7 +17,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({ message, onRetry, style 
 
   return (
     <View style={[styles.container, { padding: theme.spacing.xl }, style]}>
-      <Ionicons name="alert-circle-outline" size={48} color={theme.colors.error} />
+      <PaatuMascot mood="alert" size={84} />
       <Text style={[theme.typography.body, { color: theme.colors.textSecondary, marginTop: theme.spacing.md, textAlign: 'center' }]}>
         {message || t('errors.generic')}
       </Text>
@@ -34,8 +34,5 @@ export const ErrorState: React.FC<ErrorStateProps> = ({ message, onRetry, style 
 };
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  container: { alignItems: 'center', justifyContent: 'center' },
 });

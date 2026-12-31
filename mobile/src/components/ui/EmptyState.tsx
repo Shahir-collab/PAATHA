@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../theme';
 import { Button } from './Button';
+import { PaatuMascot } from '../common/PaatuMascot';
 
 interface EmptyStateProps {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -14,7 +15,6 @@ interface EmptyStateProps {
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
-  icon = 'document-text-outline',
   title,
   description,
   actionLabel,
@@ -25,7 +25,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <View style={[styles.container, { padding: theme.spacing.xl }, style]}>
-      <Ionicons name={icon} size={64} color={theme.colors.textTertiary} />
+      <PaatuMascot mood="thinking" size={88} />
       <Text style={[theme.typography.h3, { color: theme.colors.text, marginTop: theme.spacing.md, textAlign: 'center' }]}>
         {title}
       </Text>
@@ -35,19 +35,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         </Text>
       )}
       {actionLabel && onAction && (
-        <Button
-          title={actionLabel}
-          onPress={onAction}
-          style={{ marginTop: theme.spacing.xl }}
-        />
+        <Button title={actionLabel} onPress={onAction} style={{ marginTop: theme.spacing.xl }} />
       )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  container: { alignItems: 'center', justifyContent: 'center' },
 });

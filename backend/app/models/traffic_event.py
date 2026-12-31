@@ -1,13 +1,12 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Float, Integer, DateTime, JSON
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid, Column, String, Float, Integer, DateTime, JSON
 from ..core.database import Base
 
 class TrafficEvent(Base):
     __tablename__ = 'traffic_events'
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     road_segment = Column(String(200))
     latitude = Column(Float)
     longitude = Column(Float)

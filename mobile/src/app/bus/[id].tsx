@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BusTypeLabel } from '@/components/bus/BusTypeLabel';
 import { ConfidenceBadge } from '@/components/bus/ConfidenceBadge';
 import { DataSourceBadge } from '@/components/bus/DataSourceBadge';
+import { ConfidenceLevel, DataSource } from '@/types/bus';
 
 const DEMO_TIMELINE = [
   { id: 't1', stopName: 'Palakkad KSRTC Bus Stand', time: '06:30 AM', status: 'DEPARTED', passed: true },
@@ -52,8 +53,8 @@ export default function BusDetailScreen() {
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <View style={styles.badgeRow}>
             <BusTypeLabel busType="SWIFT" size="sm" />
-            <DataSourceBadge source="LIVE" />
-            <ConfidenceBadge level="HIGH" />
+            <DataSourceBadge source={DataSource.LIVE} />
+            <ConfidenceBadge level={ConfidenceLevel.HIGH} />
           </View>
 
           <Text style={[styles.routeName, { color: colors.text }]}>

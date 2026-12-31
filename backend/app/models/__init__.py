@@ -14,3 +14,26 @@ from .traffic_event import TrafficEvent
 from .incident_report import IncidentReport
 from .favorite import Favorite
 from .notification import Notification
+from .transport_infrastructure import (
+    TransportFacility,
+    FacilityRelationship,
+    OsmImportJob,
+    FacilityCorrection,
+    AdminBoundary,
+)
+from .srs_domain import (
+    Operator,
+    Vehicle,
+    MaintenanceRecord,
+    OperatorIncident,
+    DisruptionAlert,
+    CommunityReport,
+    Ticket,
+    PaymentRecord,
+    TripShare,
+    SosAlert,
+    SchoolTransportRoute,
+    SchoolRiderAccess,
+    AuditLog,
+    PrivacyRequest,
+)

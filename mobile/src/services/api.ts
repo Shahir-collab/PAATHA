@@ -85,5 +85,17 @@ export const api = {
   stats: {
     getDistricts: () => apiClient.get('/stats/districts').then(res => res.data),
     getSystem: () => apiClient.get('/stats/system').then(res => res.data),
+  },
+  transport: {
+    listFacilities: (params?: any) => apiClient.get('/v1/transport/facilities/', { params }).then(res => res.data),
+    nearby: (lat: number, lon: number, radiusKm = 3, category?: string) =>
+      apiClient.get('/v1/transport/facilities/nearby/', { params: { lat, lon, radius_km: radiusKm, category } }).then(res => res.data),
+    search: (q: string, category?: string, district?: string) =>
+      apiClient.get('/v1/transport/facilities/search/', { params: { q, category, district } }).then(res => res.data),
+    districts: () => apiClient.get('/v1/transport/districts/').then(res => res.data),
+    categories: () => apiClient.get('/v1/transport/categories/').then(res => res.data),
+  },
+  planner: {
+    plan: (payload: any) => apiClient.post('/v1/planner/plan/', payload).then(res => res.data),
   }
 };
